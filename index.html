@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Abishanka Mondal — AI/ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A0A0B;--surface:#141416;--border:#222226;
+  --accent:#5B8DEF;--accent2:#9B6DFF;
+  --text:#F0EEF5;--muted:#888896;--tag-bg:#1A1A20;
+  --mono:'IBM Plex Mono',monospace;--sans:'Inter',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;font-size:15px}
+a{color:inherit;text-decoration:none}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(10,10,11,0.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem}
+.nav-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:52px}
+.nav-logo{font-family:var(--mono);font-size:14px;color:var(--accent);letter-spacing:0.04em}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{font-size:13px;color:var(--muted);transition:color 0.15s}
+.nav-links a:hover{color:var(--text)}
+
+.page{max-width:900px;margin:0 auto;padding:0 2rem 5rem}
+
+.hero{padding:5rem 0 4rem;display:flex;flex-direction:column;gap:1rem}
+.hero-eyebrow{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase}
+.hero-name{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:600;line-height:1.1;letter-spacing:-0.03em}
+.hero-name span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1rem;color:var(--muted);max-width:540px;line-height:1.7;margin-top:0.25rem}
+.hero-cta{display:flex;gap:0.75rem;margin-top:0.5rem;flex-wrap:wrap}
+
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:6px;font-size:13px;font-weight:500;border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all 0.15s;background:var(--surface)}
+.btn:hover{border-color:var(--accent);color:var(--text)}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{background:#4a7de0;border-color:#4a7de0;color:#fff}
+
+.status-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:pulse 2.5s infinite;display:inline-block}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.section-label{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1.75rem}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.skill-cell{background:var(--surface);padding:1.25rem 1.5rem}
+.skill-cell h4{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.75rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--tag-bg);border:1px solid var(--border);border-radius:4px;padding:3px 9px;font-size:12px;color:var(--muted);font-family:var(--mono)}
+.tag.hi{border-color:#5B8DEF44;color:var(--accent)}
+
+.projects{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.project-card{background:var(--surface);padding:1.5rem 1.75rem;transition:background 0.12s}
+.project-card:hover{background:#17171c}
+.proj-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.proj-title{font-size:15px;font-weight:500;margin-bottom:0.35rem}
+.proj-arrow{font-size:18px;opacity:0;transition:all 0.15s;color:var(--accent);flex-shrink:0;margin-top:2px}
+.project-card:hover .proj-arrow{opacity:1;transform:translate(2px,-2px)}
+.proj-desc{font-size:13.5px;color:var(--muted);line-height:1.65;margin-bottom:1rem}
+.proj-metrics{display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem}
+.metric{background:var(--tag-bg);border:1px solid #5B8DEF22;border-radius:4px;padding:4px 10px;font-family:var(--mono);font-size:11.5px;color:var(--accent)}
+.proj-stack{display:flex;gap:6px;flex-wrap:wrap}
+.proj-badge{background:transparent;border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-size:11.5px;color:var(--muted)}
+
+.edu-list{display:flex;flex-direction:column}
+.edu-item{display:grid;grid-template-columns:140px 1fr;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--border)}
+.edu-item:last-child{border-bottom:none}
+.edu-date{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:3px;line-height:1.6}
+.edu-content h3{font-size:15px;font-weight:500;margin-bottom:0.15rem}
+.edu-org{font-size:12px;color:var(--accent);font-family:var(--mono);margin-bottom:0.25rem}
+.edu-detail{font-size:13px;color:var(--muted);margin-top:0.3rem}
+
+.exp-item{padding:1.5rem 0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:140px 1fr;gap:1.5rem}
+.exp-item:last-child{border-bottom:none}
+
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.cert-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:0.85rem 1rem}
+.cert-name{font-size:13px;font-weight:500;margin-bottom:0.2rem}
+.cert-issuer{font-size:12px;color:var(--muted);font-family:var(--mono)}
+
+.contact-links{display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:0.5rem}
+
+@media(max-width:640px){
+  .edu-item,.exp-item{grid-template-columns:1fr}
+  nav{padding:0 1rem}
+  .page{padding:0 1rem 4rem}
+  .nav-links{gap:1rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">abishanka://portfolio</span>
+    <div class="nav-links">
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-eyebrow">M.Tech CS/AI &middot; VIT Vellore</div>
+    <h1 class="hero-name">Abishanka Mondal<br/><span>AI/ML Engineer</span></h1>
+    <p class="hero-sub">Building deployable intelligent systems &mdash; GraphRAG pipelines, financial forecasting platforms, and explainable AI dashboards with measurable real-world impact.</p>
+    <div class="hero-cta">
+      <span class="btn"><span class="status-dot"></span>&nbsp;Open to roles</span>
+      <a href="#projects" class="btn btn-primary">View projects &rarr;</a>
+      <a href="#contact" class="btn">Get in touch</a>
+    </div>
+  </div>
+
+  <section id="skills">
+    <div class="section-label">Technical skills</div>
+    <div class="skills-grid">
+      <div class="skill-cell">
+        <h4>AI / LLM</h4>
+        <div class="skill-tags">
+          <span class="tag hi">LangChain</span>
+          <span class="tag hi">RAG Pipelines</span>
+          <span class="tag hi">Prompt Engineering</span>
+          <span class="tag">LLM APIs</span>
+          <span class="tag">TensorFlow</span>
+          <span class="tag">PyTorch</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <h4>Data &amp; ML</h4>
+        <div class="skill-tags">
+          <span class="tag hi">Python</span>
+          <span class="tag hi">XGBoost</span>
+          <span class="tag hi">SHAP / LIME</span>
+          <span class="tag">Pandas &middot; NumPy</span>
+          <span class="tag">Statistical Analysis</span>
+          <span class="tag">MLflow</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <h4>Backend &amp; APIs</h4>
+        <div class="skill-tags">
+          <span class="tag hi">FastAPI</span>
+          <span class="tag hi">REST APIs</span>
+          <span class="tag">SQL &middot; SQLite</span>
+          <span class="tag">ETL Pipelines</span>
+          <span class="tag">Java</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <h4>Visualisation &amp; Tools</h4>
+        <div class="skill-tags">
+          <span class="tag hi">Streamlit</span>
+          <span class="tag hi">Power BI</span>
+          <span class="tag">Plotly</span>
+          <span class="tag">Git</span>
+          <span class="tag">Excel</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-label">Featured projects</div>
+    <div class="projects">
+
+      <div class="project-card">
+        <div class="proj-head">
+          <div><div class="proj-title">RAG-based DSL Query Generation System</div></div>
+          <span class="proj-arrow">&#8599;</span>
+        </div>
+        <p class="proj-desc">GraphRAG system that converts natural language queries into executable SPARQL queries over a graph database. Schema-aware prompting eliminates hallucinations and ensures reliable, context-aware query generation via Llama 3 on Groq.</p>
+        <div class="proj-metrics">
+          <span class="metric">Schema-aware prompting</span>
+          <span class="metric">Zero hallucinations</span>
+          <span class="metric">Apache Fuseki graph DB</span>
+        </div>
+        <div class="proj-stack">
+          <span class="proj-badge">Python</span>
+          <span class="proj-badge">LangChain</span>
+          <span class="proj-badge">Llama 3 (Groq)</span>
+          <span class="proj-badge">Apache Fuseki</span>
+          <span class="proj-badge">SPARQL</span>
+          <span class="proj-badge">Streamlit</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-head">
+          <div><div class="proj-title">Cricket Match &amp; Player Performance Analytics Platform</div></div>
+          <span class="proj-arrow">&#8599;</span>
+        </div>
+        <p class="proj-desc">Modular 3-stage ETL pipeline (Extract &rarr; Transform &rarr; Load) processing 179K+ cricket records into a structured SQLite database. Engineers 15+ analytical metrics including strike rate, economy, and win probability &mdash; deployed on Streamlit Cloud.</p>
+        <div class="proj-metrics">
+          <span class="metric">179K+ records</span>
+          <span class="metric">15+ metrics</span>
+          <span class="metric">Live on Streamlit Cloud</span>
+        </div>
+        <div class="proj-stack">
+          <span class="proj-badge">Python</span>
+          <span class="proj-badge">SQL &middot; SQLite</span>
+          <span class="proj-badge">Streamlit</span>
+          <span class="proj-badge">Plotly</span>
+          <span class="proj-badge">Pandas &middot; NumPy</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-head">
+          <div><div class="proj-title">FinSight &mdash; Financial Analytics &amp; Forecasting Platform</div></div>
+          <span class="proj-arrow">&#8599;</span>
+        </div>
+        <p class="proj-desc">End-to-end financial analytics system with real-time data ingestion via APIs, 15+ engineered features, and forecasting models benchmarked on RMSE and MAE. FastAPI backend, MLflow experiment tracking, and an interactive Streamlit dashboard.</p>
+        <div class="proj-metrics">
+          <span class="metric">15+ features engineered</span>
+          <span class="metric">RMSE / MAE benchmarked</span>
+          <span class="metric">MLflow tracked</span>
+        </div>
+        <div class="proj-stack">
+          <span class="proj-badge">Python</span>
+          <span class="proj-badge">XGBoost</span>
+          <span class="proj-badge">FastAPI</span>
+          <span class="proj-badge">MLflow</span>
+          <span class="proj-badge">Streamlit</span>
+          <span class="proj-badge">SQL</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-head">
+          <div><div class="proj-title">Responsible AI &amp; Explainability Dashboard</div></div>
+          <span class="proj-arrow">&#8599;</span>
+        </div>
+        <p class="proj-desc">Explainable AI system integrating SHAP, LIME, and Grad-CAM to interpret model predictions and visualise feature importance and decision boundaries. Comparative evaluation of XAI techniques for model reliability and fairness assessment.</p>
+        <div class="proj-metrics">
+          <span class="metric">SHAP &middot; LIME &middot; Grad-CAM</span>
+          <span class="metric">Fairness evaluation</span>
+        </div>
+        <div class="proj-stack">
+          <span class="proj-badge">Python</span>
+          <span class="proj-badge">SHAP</span>
+          <span class="proj-badge">LIME</span>
+          <span class="proj-badge">Grad-CAM</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-label">Education</div>
+    <div class="edu-list">
+
+      <div class="edu-item">
+        <div class="edu-date">Jul 2025 &ndash; 2027</div>
+        <div class="edu-content">
+          <div class="edu-org">Vellore Institute of Technology &middot; Vellore, Tamil Nadu</div>
+          <h3>M.Tech &mdash; Computer Science &amp; Engineering (AI/ML)</h3>
+          <p class="edu-detail">Deep Learning &middot; Machine Learning &middot; Natural Language Processing</p>
+        </div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-date">May 2021 &ndash; 2025</div>
+        <div class="edu-content">
+          <div class="edu-org">Vellore Institute of Technology &middot; Vijayawada, Andhra Pradesh</div>
+          <h3>B.Tech &mdash; Computer Science &amp; Engineering (AI/ML)</h3>
+          <p class="edu-detail">Deep Learning &middot; ML &middot; NLP &middot; Computer Vision &middot; DSA &middot; Databases</p>
+        </div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-date">2019 &ndash; 2021</div>
+        <div class="edu-content">
+          <div class="edu-org">Delhi Public School &middot; Howrah, West Bengal</div>
+          <h3>CBSE Class XII</h3>
+          <p class="edu-detail">79%</p>
+        </div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-date">2018 &ndash; 2019</div>
+        <div class="edu-content">
+          <div class="edu-org">Delhi Public School &middot; Howrah, West Bengal</div>
+          <h3>CBSE Class X</h3>
+          <p class="edu-detail">90%</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-label">Experience</div>
+    <div class="edu-list">
+      <div class="exp-item">
+        <div class="edu-date">Jan &ndash; Mar 2024</div>
+        <div class="edu-content">
+          <div class="edu-org">Intrain Tech &middot; Remote</div>
+          <h3>AI/ML Intern</h3>
+          <p class="edu-detail">Developed and deployed predictive analytics models end-to-end &mdash; data preparation, feature engineering, hyperparameter optimisation, and statistical evaluation &mdash; achieving 92% accuracy on structured datasets. Documented approach, assumptions, and findings in structured reports to support data-driven decision-making.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="section-label">Certifications</div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-name">TensorFlow 2.0: Deep Learning &amp; AI</div>
+        <div class="cert-issuer">Udemy</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-name">PyTorch for Deep Learning</div>
+        <div class="cert-issuer">Udemy</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-name">Machine Learning Using Python</div>
+        <div class="cert-issuer">NIT Warangal</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-name">Google Cloud Computing Foundations</div>
+        <div class="cert-issuer">Google</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-label">Contact</div>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:1.25rem;max-width:480px">Open to AI/ML engineer, data scientist, and analytics engineer roles. Based in West Bengal, India.</p>
+    <div class="contact-links">
+      <a class="btn" href="mailto:abishanka.mondal@gmail.com">&#9993; abishanka.mondal@gmail.com</a>
+      <a class="btn" href="https://linkedin.com/in/abishanka-mondal-96396b1b0" target="_blank">LinkedIn &#8599;</a>
+      <a class="btn" href="https://github.com/Abishanka2004" target="_blank">GitHub &#8599;</a>
+    </div>
+    <p style="font-family:var(--mono);font-size:11px;color:var(--border);margin-top:2.5rem">+91-8902773317 &middot; abishanka.mondal@gmail.com</p>
+  </section>
+
+</div>
+</body>
+</html>
